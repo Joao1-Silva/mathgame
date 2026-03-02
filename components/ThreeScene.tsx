@@ -43,15 +43,15 @@ interface JumpState {
 const CENTER_PLATFORM = new THREE.Vector3(0, 0.55, 3.25);
 
 function buildCubeData(options: number[], compact: boolean): AnswerCubeData[] {
-  const compactSpacing = compact ? 1.55 : 2.15;
+  const compactSpacing = compact ? 1.35 : 2.15;
   const xPositions =
     options.length === 3
       ? compact
-        ? [-1.65, 0, 1.65]
+        ? [-1.45, 0, 1.45]
         : [-2.3, 0, 2.3]
       : options.length === 4
         ? compact
-          ? [-2.25, -0.75, 0.75, 2.25]
+          ? [-1.95, -0.65, 0.65, 1.95]
           : [-3.2, -1.05, 1.05, 3.2]
         : options.map((_, index) => (index - (options.length - 1) / 2) * compactSpacing);
 
@@ -90,6 +90,7 @@ function SceneContent({
   const onJumpCompleteRef = useRef(onJumpComplete);
   const cameraTargetRef = useRef(new THREE.Vector3(0, 5.8, 10.6));
   const cameraLookAtRef = useRef(new THREE.Vector3(0, 0.85, 0.25));
+  const cameraLookAtTargetRef = useRef(new THREE.Vector3(0, 0.85, 0.25));
 
   useEffect(() => {
     onJumpCompleteRef.current = onJumpComplete;
@@ -125,10 +126,15 @@ function SceneContent({
 
   useFrame((_, delta) => {
     const isPortrait = size.height > size.width;
-    const targetY = isPortrait ? 6.15 : 5.8;
-    const targetZ = isPortrait ? 12.2 : 10.6;
+    const isSmallViewport = size.width < 520;
+    const targetY = isPortrait ? (isSmallViewport ? 5.25 : 5.7) : 5.8;
+    const targetZ = isPortrait ? (isSmallViewport ? 9.6 : 10.8) : 10.6;
+    const lookAtY = isPortrait ? 0.78 : 0.85;
+    const lookAtZ = isPortrait ? (isSmallViewport ? 1.2 : 0.55) : 0.25;
     cameraTargetRef.current.set(0, targetY, targetZ);
+    cameraLookAtTargetRef.current.set(0, lookAtY, lookAtZ);
     camera.position.lerp(cameraTargetRef.current, Math.min(1, delta * 3.1));
+    cameraLookAtRef.current.lerp(cameraLookAtTargetRef.current, Math.min(1, delta * 3.1));
     camera.lookAt(cameraLookAtRef.current);
 
     if (paused) {
