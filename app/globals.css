@@ -83,6 +83,22 @@ a:focus-visible {
   padding-left: max(1rem, env(safe-area-inset-left));
 }
 
+html.gameFullscreenActive,
+body.gameFullscreenActive {
+  overflow: hidden;
+  height: 100dvh;
+}
+
+body.gameFullscreenActive .pageContainer {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+
+body.gameFullscreenActive .appFooter {
+  display: none;
+}
+
 .surface {
   background: var(--surface);
   border: 1px solid var(--border);

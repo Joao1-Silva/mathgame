@@ -12,26 +12,28 @@ Juego didáctico 3D para aprender tablas de multiplicar con **Next.js App Router
   - Cada pregunta genera 3 o 4 opciones según dificultad.
   - Correcto: animación feliz y cubo verde.
   - Incorrecto: animación "oops", cubo rojo y explicación didáctica.
+- Experiencia **fullscreen en `/game`**:
+  - Canvas 3D a pantalla completa (`100vw x 100dvh`).
+  - HUD HTML en overlay (pregunta, puntaje, combo, progreso, timer, controles, pausa).
+  - Safe-area para iOS (`env(safe-area-inset-*)`).
+  - Scroll bloqueado mientras la partida está activa.
 - Puntaje:
   - `+10` respuesta correcta.
   - `-5` respuesta incorrecta.
   - Si se usa pista, el acierto baja a `+6`.
-- Combo de aciertos y mejor combo.
-- Progreso por barra y contador.
 - Persistencia en `localStorage`:
   - Mejor puntaje por tabla.
   - Último resultado para la pantalla `/results`.
-- UI responsive:
-  - Desktop: canvas grande + panel lateral con HUD.
-  - Móvil/tablet: botones grandes de control y tap directo en cubos.
 - Footer global:
-  - `© 2026 — codeado por Codex y Jonathan Silva`
+  - Home/Results: footer normal.
+  - Game: copyright discreto dentro del HUD fullscreen.
 
 ## Controles
 
 - Desktop:
   - `← / →` o `A / D` para seleccionar cubo.
   - `Espacio` o `Enter` para saltar.
+  - `Esc` para pausar/reanudar.
   - Click sobre cubo para saltar directo.
 - Mobile/Tablet:
   - Botones grandes `Izquierda / Saltar / Derecha`.
@@ -94,11 +96,11 @@ app/
   game/page.tsx
   results/page.tsx
 components/
-  GameHUD.tsx
+  GameFullscreen.tsx
+  GameHUDOverlay.tsx
   ThreeScene.tsx
   ChickCharacter.tsx
   AnswerCubes.tsx
-  ResponsiveLayout.tsx
 lib/
   multiplication.ts
   storage.ts
@@ -108,5 +110,5 @@ lib/
 
 - Escena 3D cargada con `dynamic(..., { ssr: false })`.
 - Canvas con DPR limitado (`[1, 1.5]`).
-- Geometrías simples y sin texturas pesadas.
-- Sin librerías de física.
+- Sin texturas pesadas ni librerías de física.
+- Materiales simples y geometrías low-poly.

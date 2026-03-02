@@ -27,6 +27,7 @@ interface ThreeSceneProps {
   jumpCommand: JumpCommand | null;
   controlsLocked: boolean;
   isJumping: boolean;
+  paused: boolean;
   onCubeTap: (index: number) => void;
   onJumpComplete: (command: JumpCommand) => void;
 }
@@ -39,7 +40,7 @@ interface JumpState {
   duration: number;
 }
 
-const CENTER_PLATFORM = new THREE.Vector3(0, 0.55, 2.2);
+const CENTER_PLATFORM = new THREE.Vector3(0, 0.55, 3.25);
 
 function buildCubeData(options: number[], compact: boolean): AnswerCubeData[] {
   const compactSpacing = compact ? 1.55 : 2.15;
@@ -57,7 +58,7 @@ function buildCubeData(options: number[], compact: boolean): AnswerCubeData[] {
   return options.map((value, index) => ({
     index,
     value,
-    position: [xPositions[index] ?? 0, 0, 0] satisfies [number, number, number]
+    position: [xPositions[index] ?? 0, 0, compact ? -0.6 : -0.85] satisfies [number, number, number]
   }));
 }
 
@@ -71,11 +72,12 @@ function SceneContent({
   jumpCommand,
   controlsLocked,
   isJumping,
+  paused,
   onCubeTap,
   onJumpComplete
 }: ThreeSceneProps) {
-  const { size } = useThree();
-  const compact = size.width < 520;
+  const { camera, size } = useThree();
+  const compact = size.width < 560;
   const cubeData = useMemo(() => buildCubeData(options, compact), [compact, options]);
   const cubeAnchors = useMemo(
     () => cubeData.map((cube) => new THREE.Vector3(cube.position[0], 0.55, cube.position[2])),
@@ -84,8 +86,10 @@ function SceneContent({
   const chickPositionRef = useRef(CENTER_PLATFORM.clone());
   const chickAnchorRef = useRef(CENTER_PLATFORM.clone());
   const jumpStateRef = useRef<JumpState | null>(null);
-  const lastCommandIdRef = useRef<number>(0);
+  const lastCommandIdRef = useRef(0);
   const onJumpCompleteRef = useRef(onJumpComplete);
+  const cameraTargetRef = useRef(new THREE.Vector3(0, 5.8, 10.6));
+  const cameraLookAtRef = useRef(new THREE.Vector3(0, 0.85, 0.25));
 
   useEffect(() => {
     onJumpCompleteRef.current = onJumpComplete;
@@ -120,8 +124,18 @@ function SceneContent({
   }, [cubeAnchors, jumpCommand]);
 
   useFrame((_, delta) => {
-    const jumpState = jumpStateRef.current;
+    const isPortrait = size.height > size.width;
+    const targetY = isPortrait ? 6.15 : 5.8;
+    const targetZ = isPortrait ? 12.2 : 10.6;
+    cameraTargetRef.current.set(0, targetY, targetZ);
+    camera.position.lerp(cameraTargetRef.current, Math.min(1, delta * 3.1));
+    camera.lookAt(cameraLookAtRef.current);
 
+    if (paused) {
+      return;
+    }
+
+    const jumpState = jumpStateRef.current;
     if (!jumpState) {
       chickPositionRef.current.lerp(chickAnchorRef.current, Math.min(1, delta * 9));
       return;
@@ -132,7 +146,7 @@ function SceneContent({
     const groundX = THREE.MathUtils.lerp(jumpState.start.x, jumpState.end.x, nextProgress);
     const groundY = THREE.MathUtils.lerp(jumpState.start.y, jumpState.end.y, nextProgress);
     const groundZ = THREE.MathUtils.lerp(jumpState.start.z, jumpState.end.z, nextProgress);
-    const hopHeight = Math.sin(Math.PI * nextProgress) * 1.1;
+    const hopHeight = Math.sin(Math.PI * nextProgress) * 1.05;
     chickPositionRef.current.set(groundX, groundY + hopHeight, groundZ);
 
     if (nextProgress >= 1) {
@@ -144,8 +158,10 @@ function SceneContent({
   });
 
   const chickMood: ChickMood =
-    isJumping
-      ? "jump"
+    paused
+      ? "idle"
+      : isJumping
+        ? "jump"
       : feedback === "correct" && landedOptionIndex !== null
         ? "happy"
         : feedback === "incorrect" && landedOptionIndex !== null
@@ -155,17 +171,17 @@ function SceneContent({
   return (
     <>
       <color attach="background" args={["#e8f6ff"]} />
-      <fog attach="fog" args={["#e8f6ff", 6, 14]} />
+      <fog attach="fog" args={["#e8f6ff", 6, 15]} />
       <ambientLight intensity={0.92} />
       <directionalLight position={[6, 8, 5]} intensity={1.08} castShadow />
       <hemisphereLight intensity={0.35} groundColor="#b6d8ff" color="#ffffff" />
 
       <mesh rotation-x={-Math.PI / 2} position={[0, -0.15, 0]} receiveShadow>
-        <planeGeometry args={[14, 12]} />
+        <planeGeometry args={[15.5, 13.5]} />
         <meshStandardMaterial color="#d8ecff" />
       </mesh>
 
-      <mesh position={[0, 0.2, 2.2]} receiveShadow castShadow>
+      <mesh position={[0, 0.2, 3.25]} receiveShadow castShadow>
         <cylinderGeometry args={[0.95, 1.08, 0.36, 24]} />
         <meshStandardMaterial color="#c4ddff" />
       </mesh>
@@ -177,24 +193,24 @@ function SceneContent({
         highlightCorrectOption={highlightCorrectOption}
         landedOptionIndex={landedOptionIndex}
         feedback={feedback}
-        disabled={controlsLocked}
+        disabled={controlsLocked || paused}
         onCubePress={onCubeTap}
       />
 
-      <ChickCharacter positionRef={chickPositionRef} mood={chickMood} />
+      <ChickCharacter positionRef={chickPositionRef} mood={chickMood} paused={paused} />
     </>
   );
 }
 
 export function ThreeScene(props: ThreeSceneProps) {
   return (
-    <div className={styles.canvasWrap} aria-label="Escena 3D con pollito y cubos de respuestas">
+    <div className={styles.canvasWrap} aria-label="Escena 3D en pantalla completa">
       <Canvas
         shadows
         dpr={[1, 1.5]}
         camera={{ position: [0, 5.9, 10.2], fov: 52 }}
         gl={{
-          antialias: true,
+          antialias: false,
           powerPreference: "high-performance"
         }}
       >

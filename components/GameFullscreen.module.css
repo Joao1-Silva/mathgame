@@ -1,0 +1,28 @@
+/*
+  © 2026 — codeado por Codex y Jonathan Silva
+*/
+.root {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  background: #d9ecff;
+  overflow: hidden;
+}
+
+.sceneLoader {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 20%, #ebf8ff 0%, #d5ebff 55%, #c5dfff 100%);
+}
+
+.loaderPill {
+  border: 1px solid #bdd5f4;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #29527f;
+  font-weight: 700;
+  padding: 0.8rem 1rem;
+}

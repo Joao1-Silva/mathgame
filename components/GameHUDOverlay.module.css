@@ -1,0 +1,359 @@
+/*
+  © 2026 — codeado por Codex y Jonathan Silva
+*/
+.layer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.7rem;
+  padding-top: calc(0.65rem + env(safe-area-inset-top));
+  padding-right: calc(0.75rem + env(safe-area-inset-right));
+  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  padding-left: calc(0.75rem + env(safe-area-inset-left));
+  color: #0f2949;
+}
+
+.topRow {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 0.6rem;
+}
+
+.questionCard,
+.metricsCard,
+.controlsCard {
+  border: 1px solid rgba(179, 210, 244, 0.92);
+  border-radius: 14px;
+  background: rgba(248, 253, 255, 0.88);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 10px 20px rgba(18, 44, 80, 0.16);
+}
+
+.questionCard {
+  padding: 0.8rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.questionLabel {
+  margin: 0;
+  color: #2e537e;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.questionText {
+  margin: 0;
+  font-size: clamp(1rem, 2.2vw, 1.45rem);
+}
+
+.progressText {
+  margin: 0;
+  color: #2c5079;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.progressTrack {
+  height: 9px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #d4e5fb;
+}
+
+.progressValue {
+  height: 100%;
+  background: linear-gradient(135deg, #1f77ff 0%, #16b8b6 100%);
+}
+
+.metricsCard {
+  padding: 0.75rem;
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+}
+
+.metricLine {
+  margin: 0;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.actions {
+  margin-top: 0.15rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.actionButton,
+.actionDanger,
+.controlButton,
+.jumpButton,
+.secondaryButton,
+.pausePrimary,
+.pauseSecondary {
+  border-radius: 10px;
+  border: 1px solid #b7d3f5;
+  font-weight: 800;
+  min-height: 42px;
+  cursor: pointer;
+}
+
+.actionButton {
+  background: #ffffff;
+  color: #18457d;
+}
+
+.actionDanger {
+  background: #ffe9ec;
+  border-color: #f4c2ca;
+  color: #9f2434;
+}
+
+.centerInfo {
+  display: grid;
+  gap: 0.45rem;
+  justify-items: center;
+  pointer-events: none;
+}
+
+.feedback {
+  margin: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(181, 208, 242, 0.9);
+  padding: 0.38rem 0.75rem;
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+
+.feedbackCorrect {
+  color: #146d4a;
+}
+
+.feedbackIncorrect {
+  color: #a12b3b;
+}
+
+.optionList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.optionChip {
+  border-radius: 999px;
+  border: 1px solid rgba(168, 198, 238, 0.95);
+  background: rgba(255, 255, 255, 0.9);
+  padding: 0.22rem 0.6rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.optionSelected {
+  border-color: #f0b53d;
+  background: #fff2cf;
+}
+
+.selectionText {
+  margin: 0;
+  color: #224972;
+  font-weight: 700;
+  font-size: 0.84rem;
+}
+
+.bottomRow {
+  pointer-events: none;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.controlsCard {
+  pointer-events: auto;
+  padding: 0.7rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.controlsHint {
+  margin: 0;
+  color: #2c527d;
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+.mobileControls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.controlButton {
+  background: #ffffff;
+  color: #204f8c;
+}
+
+.jumpButton {
+  background: linear-gradient(135deg, #ffc14f 0%, #ffa338 100%);
+  border-color: #f0b24a;
+  color: #55320d;
+}
+
+.secondaryControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.secondaryButton {
+  min-height: 40px;
+  background: #ffffff;
+  color: #2a5588;
+  padding: 0 0.8rem;
+}
+
+.hintBox,
+.explanationBox {
+  margin: 0;
+  border-radius: 10px;
+  line-height: 1.4;
+  font-size: 0.85rem;
+  padding: 0.55rem 0.65rem;
+}
+
+.hintBox {
+  background: #eef5ff;
+  border: 1px solid #bcd8ff;
+  color: #224a7d;
+}
+
+.explanationBox {
+  background: #fff0f2;
+  border: 1px solid #f0c0c7;
+  color: #922837;
+}
+
+.copyright {
+  margin: 0;
+  text-align: center;
+  font-size: 0.74rem;
+  color: rgba(14, 33, 58, 0.84);
+}
+
+.pauseBackdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  padding: 1rem;
+  background: rgba(9, 21, 38, 0.55);
+}
+
+.pauseModal {
+  width: min(440px, 100%);
+  border: 1px solid #bad3f2;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 18px 36px rgba(14, 36, 70, 0.28);
+  padding: 1rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.pauseTitle {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.pauseText {
+  margin: 0;
+  color: #2f547e;
+  line-height: 1.4;
+}
+
+.pauseActions {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.pausePrimary {
+  background: linear-gradient(135deg, #1f77ff 0%, #16a7d1 100%);
+  color: #ffffff;
+  border: none;
+}
+
+.pauseSecondary {
+  background: #ffffff;
+  color: #244d82;
+}
+
+.actionButton:disabled,
+.actionDanger:disabled,
+.controlButton:disabled,
+.jumpButton:disabled,
+.secondaryButton:disabled,
+.pausePrimary:disabled,
+.pauseSecondary:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@media (max-width: 880px) {
+  .topRow {
+    grid-template-columns: 1fr;
+  }
+
+  .actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .layer {
+    gap: 0.5rem;
+    padding-top: calc(0.5rem + env(safe-area-inset-top));
+    padding-right: calc(0.55rem + env(safe-area-inset-right));
+    padding-bottom: calc(0.6rem + env(safe-area-inset-bottom));
+    padding-left: calc(0.55rem + env(safe-area-inset-left));
+  }
+
+  .questionText {
+    font-size: 1.05rem;
+  }
+
+  .mobileControls {
+    grid-template-columns: 1fr;
+  }
+
+  .actionButton,
+  .actionDanger,
+  .controlButton,
+  .jumpButton,
+  .secondaryButton {
+    min-height: 50px;
+  }
+
+  .controlsHint {
+    font-size: 0.79rem;
+  }
+
+  .feedback {
+    font-size: 0.85rem;
+  }
+
+  .selectionText {
+    font-size: 0.79rem;
+  }
+}

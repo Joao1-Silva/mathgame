@@ -2,23 +2,16 @@
   © 2026 — codeado por Codex y Jonathan Silva
 */
 .canvasWrap {
-  width: 100%;
-  height: clamp(250px, 44dvh, 420px);
-  min-height: 250px;
-  border-radius: 18px;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
   overflow: hidden;
-  border: 1px solid #bfd5f3;
-  box-shadow: 0 12px 26px rgba(23, 53, 97, 0.14);
   background: radial-gradient(circle at 20% 10%, #f4faff 0%, #d8ebff 70%, #cae4ff 100%);
 }
 
 .canvasWrap :global(canvas) {
+  width: 100% !important;
+  height: 100% !important;
   touch-action: none;
-}
-
-@media (min-width: 980px) {
-  .canvasWrap {
-    height: 100%;
-    min-height: 560px;
-  }
 }

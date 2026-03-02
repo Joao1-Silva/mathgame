@@ -13,15 +13,20 @@ export type ChickMood = "idle" | "jump" | "happy" | "oops";
 interface ChickCharacterProps {
   positionRef: MutableRefObject<THREE.Vector3>;
   mood: ChickMood;
+  paused: boolean;
 }
 
-export function ChickCharacter({ positionRef, mood }: ChickCharacterProps) {
+export function ChickCharacter({ positionRef, mood, paused }: ChickCharacterProps) {
   const chickRef = useRef<THREE.Group>(null);
   const targetScaleRef = useRef(new THREE.Vector3(1, 1, 1));
 
   useFrame(({ clock }, delta) => {
     const chick = chickRef.current;
     if (!chick) {
+      return;
+    }
+
+    if (paused) {
       return;
     }
 
