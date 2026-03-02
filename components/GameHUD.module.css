@@ -1,0 +1,162 @@
+/*
+  © 2026 — codeado por Codex y Jonathan Silva
+*/
+.hud {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.metric {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.55rem 0.6rem;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.metricLabel {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.metricValue {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.12rem;
+}
+
+.progressTrack {
+  height: 10px;
+  background: #d9e5f9;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progressValue {
+  height: 100%;
+  background: linear-gradient(135deg, #1f77ff 0%, #16b8b6 100%);
+  transition: width 0.25s ease;
+}
+
+.statusRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.feedback {
+  margin: 0;
+  font-weight: 700;
+}
+
+.correct {
+  color: var(--success);
+}
+
+.incorrect {
+  color: var(--danger);
+}
+
+.soundButton {
+  border: 1px solid var(--border);
+  background: #ffffff;
+  border-radius: 9px;
+  padding: 0.4rem 0.65rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.controlsWrap {
+  border: 1px dashed #bfd7fb;
+  border-radius: 12px;
+  background: #eff6ff;
+  padding: 0.75rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.controlHint,
+.desktopHint {
+  margin: 0;
+  color: #2a4f7c;
+  font-size: 0.9rem;
+}
+
+.desktopHint {
+  font-size: 0.84rem;
+}
+
+.controlsRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.controlButton,
+.jumpButton,
+.retryButton {
+  min-height: 54px;
+  border-radius: 12px;
+  font-weight: 800;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.controlButton {
+  background: #ffffff;
+  color: var(--text);
+}
+
+.jumpButton {
+  border: none;
+  background: linear-gradient(135deg, #ffbf45 0%, #ff9f1f 100%);
+  color: #4d2f0a;
+}
+
+.retryButton {
+  background: #ffffff;
+  color: #144b8c;
+}
+
+.controlButton:disabled,
+.jumpButton:disabled,
+.retryButton:disabled,
+.soundButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@media (max-width: 520px) {
+  .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .statusRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .controlsRow {
+    grid-template-columns: 1fr;
+  }
+
+  .controlButton,
+  .jumpButton,
+  .retryButton {
+    min-height: 60px;
+  }
+
+  .desktopHint {
+    font-size: 0.8rem;
+  }
+}

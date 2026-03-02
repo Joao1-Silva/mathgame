@@ -1,0 +1,35 @@
+/*
+  © 2026 — codeado por Codex y Jonathan Silva
+*/
+.wrapper {
+  display: grid;
+  gap: 1rem;
+  min-height: 100%;
+}
+
+.scene {
+  min-height: clamp(250px, 44dvh, 420px);
+}
+
+.panel {
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+}
+
+@media (max-width: 460px) {
+  .wrapper {
+    gap: 0.75rem;
+  }
+}
+
+@media (min-width: 980px) {
+  .wrapper {
+    grid-template-columns: 1.2fr 0.95fr;
+    align-items: stretch;
+  }
+
+  .scene {
+    min-height: 560px;
+  }
+}
